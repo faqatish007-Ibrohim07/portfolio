@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Son topish o'yini</title>
+  <style>
+    body { font-family: Arial, sans-serif; text-align: center; padding: 40px; }
+    input, button { font-size: 18px; padding: 8px; }
+  </style>
+</head>
+<body>
+  <h1>Son topish o'yini</h1>
+  <p>1 dan 100 gacha son o'yladim. Toping!</p>
+  <input id="son" type="number" min="1" max="100">
+  <button onclick="tekshir()">Tekshirish</button>
+  <p id="javob"></p>
+  <button onclick="location.reload()">Qaytadan boshlash</button>
+
+  <script>
+    const sir = Math.floor(Math.random() * 100) + 1;
+    let urinish = 0;
+
+    function tekshir() {
+      const son = Number(document.getElementById("son").value);
+      const javob = document.getElementById("javob");
+      if (son < 1 || son > 100) {
+        javob.textContent = "1 dan 100 gacha son kiriting.";
+        return;
+      }
+      urinish++;
+      if (son < sir) javob.textContent = "Kattaroq son ayting.";
+      else if (son > sir) javob.textContent = "Kichikroq son ayting.";
+      else javob.textContent = "Topdingiz! Urinishlar: " + urinish;
+    }
+  </script>
+</body>
+</html>
